@@ -1,0 +1,18 @@
+# configs/data.yaml
+# Dataset configuration for Aerial Guardian v2
+# CHANGE: Merged VisDrone classes 1 (pedestrian) + 2 (people) into single "person" class.
+# Rationale: At drone altitude, the visual distinction between standing/sitting humans
+# is ~16x30px — the classifier wastes capacity on an impossible distinction.
+
+# Base path to the dataset
+# Adjust this to point to where you will store the YOLO-formatted images/labels
+path: /home/ubuntu/manifold/data/Cassiopeia/Aerial_Guardian/data/visdrone/
+
+# Train and Val image directories (relative to 'path')
+train: images/train
+val: images/val
+
+# Classes — Single unified person class
+nc: 1
+names:
+  0: person  # Merged from VisDrone class 1 (pedestrian) + class 2 (people)

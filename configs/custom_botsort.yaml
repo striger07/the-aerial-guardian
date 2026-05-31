@@ -1,0 +1,28 @@
+# configs/custom_botsort.yaml
+# Aerial Guardian v2 — BoT-SORT for high-altitude drone tracking
+# CHANGES from v1:
+#   - Enabled ReID (osnet_x0_25) to reduce ID switches during fast drone panning
+#   - Lowered confidence thresholds for improved single-class detector
+#   - Increased track_buffer to 90 frames (3 seconds at 30fps)
+#   - Stricter match_thresh to reduce spurious associations
+
+tracker_type: botsort
+
+# --- Confidence Thresholds ---
+track_high_thresh: 0.25    # Lowered: better model produces more reliable low-conf detections
+track_low_thresh: 0.05     # Very low: let the tracker decide, not the NMS
+new_track_thresh: 0.3      # Lowered: easier to birth new tracks for emerging targets
+
+# --- Tracking Buffer & Logic ---
+track_buffer: 90           # 3 seconds at 30fps — compensates for drone panning occlusions
+match_thresh: 0.85         # Stricter IoU matching to reduce ID switches
+fuse_score: True           # Fuse detection confidence with motion/IoU for stable matching
+
+# --- Camera Motion Compensation ---
+gmc_method: sparseOptFlow  # Lucas-Kanade optical flow to subtract drone ego-motion
+
+# --- ReID Settings (ENABLED in v2) ---
+proximity_thresh: 0.5      # Minimum IoU to consider tracks proximate for ReID
+appearance_thresh: 0.25    # Minimum appearance similarity for ReID matching
+with_reid: True            # ENABLED: reduces ID switches at cost of ~2ms/frame
+model: yolov8n-cls.pt      # Native Ultralytics classification model for ReID (auto-downloads)

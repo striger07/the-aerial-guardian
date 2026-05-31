@@ -1,0 +1,31 @@
+# ─── Data (large, not tracked) ─────────────────────────
+raw_data/
+data/
+*data*/
+
+# ─── Training outputs (large checkpoints + logs) ──────
+runs/
+aerial_guardian/
+
+# ─── Pretrained base weights (auto-download) ──────────
+yolo*.pt
+
+# ─── Output videos (too large for git) ────────────────
+*.mp4
+outputs/
+
+# ─── Python cache ─────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# ─── OS files ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── IDE ──────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
